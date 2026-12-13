@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AQARAK | لوحة إدارة الحالات</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f4f6fa;color:#172033}
+header{background:#10243b;color:white;padding:22px 5%;}header h1{margin:0 0 6px}main{max-width:1100px;margin:24px auto;padding:0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}.card{background:white;border:1px solid #e3e8ef;border-radius:14px;padding:16px;box-shadow:0 2px 8px #1522380a}
+.muted{color:#65738a;font-size:14px}.pill{display:inline-block;background:#eaf1fb;color:#174a7e;border-radius:20px;padding:5px 10px;font-size:12px}
+input,textarea,button{font:inherit;border-radius:9px;padding:11px;border:1px solid #cbd5e1;width:100%;margin-top:8px}
+button{background:#1264a3;color:white;border:0;cursor:pointer}textarea{min-height:110px;resize:vertical}
+.case{margin-top:10px;padding:12px;border:1px solid #e4e9f0;border-radius:10px}
+</style></head>
+<body>
+<header><h1>AQARAK</h1><div>منصة متابعة ملفات التسجيل العقاري والتصالح</div></header>
+<main>
+<div class="grid">
+ <div class="card"><div class="muted">ملفات تجريبية</div><h2>6</h2></div>
+ <div class="card"><div class="muted">مسارات العمل</div><h2>التسجيل + التصالح</h2></div>
+ <div class="card"><div class="muted">حالة الاتصال بالذكاء الاصطناعي</div><span class="pill" id="status">واجهة تجريبية — غير متصل</span></div>
+</div>
+<section class="card" style="margin-top:16px"><h2>ملفات الاختبار</h2><p class="muted">بيانات افتراضية فقط، وليست حالات عملاء حقيقية.</p>
+<div id="cases"></div></section>
+<section class="card" style="margin-top:16px"><h2>مساعد AQARAK التجريبي</h2>
+<p class="muted">لا تضع بيانات شخصية أو مستندات حقيقية هنا. هذه الواجهة تحتاج تشغيل الخادم وربطها قبل أن تصبح محادثة فعلية.</p>
+<textarea id="question" placeholder="اكتب سؤالًا تجريبيًا عن إجراءات الملف..."></textarea>
+<button onclick="ask()">إرسال للسيرفر (بعد تشغيله)</button><pre id="answer" style="white-space:pre-wrap"></pre>
+</section></main>
+<script>
+const cases=[
+["القاهرة","شقة سكنية","عقد بيع ابتدائي","تغيير استخدام"],
+["الإسكندرية","مبنى سكني","عقد مسجل","أدوار زائدة"],
+["البحيرة","منزل ريفي","إعلام وراثة + عقد مورث","بناء دون ترخيص"],
+["الجيزة","محل تجاري","عقد ابتدائي + مرافق","تعديل واجهة"],
+["الشرقية","أرض عليها مبنى","محضر وضع يد + مرافق","بناء على أرض زراعية"],
+["مطروح","عقار بامتداد","عقد تخصيص حكومي","امتداد غير مرخص"]];
+document.getElementById('cases').innerHTML=cases.map((c,i)=>`<div class="case"><b>ملف تجريبي ${i+1} — ${c[0]}</b><div>${c[1]} · ${c[2]}</div><div class="muted">${c[3]}</div></div>`).join('');
+async function ask(){
+ const q=document.getElementById('question').value.trim(), out=document.getElementById('answer');
+ if(!q){out.textContent='اكتب سؤالًا أولًا.';return}
+ out.textContent='جارٍ الاتصال...';
+ try{const r=await fetch('/api/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q})});
+ const d=await r.json();out.textContent=d.answer||d.error||'لم يصل رد.'}
+ catch(e){out.textContent='الخادم غير متصل حاليًا. هذه الواجهة وحدها لا تشغّل الذكاء الاصطناعي.'}
+}
+</script></body></html>
