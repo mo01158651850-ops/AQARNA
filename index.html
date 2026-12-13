@@ -1,47 +1,76 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AQARAK | لوحة إدارة الحالات</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10243b">
+<meta name="description" content="عقارنا — منصة لتنظيم ومتابعة إجراءات التسجيل العقاري والتصالح في مخالفات البناء في مصر.">
+<title>عقارنا | AQARNA</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f4f6fa;color:#172033}
-header{background:#10243b;color:white;padding:22px 5%;}header h1{margin:0 0 6px}main{max-width:1100px;margin:24px auto;padding:0 16px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}.card{background:white;border:1px solid #e3e8ef;border-radius:14px;padding:16px;box-shadow:0 2px 8px #1522380a}
-.muted{color:#65738a;font-size:14px}.pill{display:inline-block;background:#eaf1fb;color:#174a7e;border-radius:20px;padding:5px 10px;font-size:12px}
-input,textarea,button{font:inherit;border-radius:9px;padding:11px;border:1px solid #cbd5e1;width:100%;margin-top:8px}
-button{background:#1264a3;color:white;border:0;cursor:pointer}textarea{min-height:110px;resize:vertical}
-.case{margin-top:10px;padding:12px;border:1px solid #e4e9f0;border-radius:10px}
-</style></head>
+:root{--navy:#10243b;--blue:#1769aa;--gold:#c99b4a;--bg:#f4f7fb;--ink:#17283d;--muted:#64748b;--line:#e2e8f0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.7}
+header{background:linear-gradient(120deg,#10243b,#174b70);color:#fff;padding:24px max(5%,calc((100% - 1120px)/2))}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.brand{font-size:27px;font-weight:800}.brand small{display:block;font-size:12px;font-weight:400;color:#d7e5f2}
+.status{font-size:12px;background:#ffffff18;border:1px solid #ffffff35;border-radius:30px;padding:6px 12px}
+main{max-width:1120px;margin:28px auto;padding:0 16px}.hero{padding:24px 0 28px}.hero h1{font-size:clamp(25px,4vw,38px);line-height:1.35;margin:0 0 10px}.hero p{max-width:720px;color:#dbe8f2;margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 5px 18px #14263d08}
+.card h2{margin:0 0 8px}.muted{color:var(--muted);font-size:14px}.service{border-top:4px solid var(--gold)}.service .num{font-size:13px;color:var(--blue);font-weight:bold}.service p{margin:7px 0 0;color:var(--muted);font-size:14px}
+.section{margin-top:20px}.section-title{margin:0 0 12px;font-size:21px}.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.step{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px}.step b{display:block;color:var(--blue);margin-bottom:4px}
+textarea,button{font:inherit;width:100%;border-radius:10px;padding:12px;margin-top:8px}textarea{min-height:110px;border:1px solid #cbd5e1}button{background:var(--blue);border:0;color:#fff;font-weight:bold}
+.notice{background:#fff8e9;border:1px solid #f0d9a8;color:#72521d;border-radius:12px;padding:13px;font-size:13px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:28px 16px}
+@media(max-width:560px){header{padding:18px 16px}.brand{font-size:23px}.hero{padding:18px 0 22px}.card{padding:16px}}
+</style>
+</head>
 <body>
-<header><h1>AQARAK</h1><div>منصة متابعة ملفات التسجيل العقاري والتصالح</div></header>
+<header>
+  <div class="top">
+    <div class="brand">عقارنا <small>AQARNA · خدمات عقارية وإجرائية</small></div>
+    <div class="status" id="connection">جارٍ فحص الاتصال...</div>
+  </div>
+  <section class="hero">
+    <h1>خطوات أوضح لمعاملاتك العقارية</h1>
+    <p>نظّم ملفك وتعرّف على المسارات الإجرائية المتعلقة بالتسجيل العقاري والتصالح في مخالفات البناء، مع متابعة أوضح للمستندات والخطوات.</p>
+  </section>
+</header>
 <main>
-<div class="grid">
- <div class="card"><div class="muted">ملفات تجريبية</div><h2>6</h2></div>
- <div class="card"><div class="muted">مسارات العمل</div><h2>التسجيل + التصالح</h2></div>
- <div class="card"><div class="muted">حالة الاتصال بالذكاء الاصطناعي</div><span class="pill" id="status">واجهة تجريبية — غير متصل</span></div>
-</div>
-<section class="card" style="margin-top:16px"><h2>ملفات الاختبار</h2><p class="muted">بيانات افتراضية فقط، وليست حالات عملاء حقيقية.</p>
-<div id="cases"></div></section>
-<section class="card" style="margin-top:16px"><h2>مساعد AQARAK التجريبي</h2>
-<p class="muted">لا تضع بيانات شخصية أو مستندات حقيقية هنا. هذه الواجهة تحتاج تشغيل الخادم وربطها قبل أن تصبح محادثة فعلية.</p>
-<textarea id="question" placeholder="اكتب سؤالًا تجريبيًا عن إجراءات الملف..."></textarea>
-<button onclick="ask()">إرسال للسيرفر (بعد تشغيله)</button><pre id="answer" style="white-space:pre-wrap"></pre>
-</section></main>
+  <section class="grid" aria-label="الخدمات">
+    <article class="card service"><div class="num">الخدمة 01</div><h2>التسجيل العقاري</h2><p>تنظيم بيانات الملكية والمستندات والاستعداد لإجراءات التسجيل بالشهر العقاري.</p></article>
+    <article class="card service"><div class="num">الخدمة 02</div><h2>التصالح في مخالفات البناء</h2><p>ترتيب بيانات الحالة والمستندات المطلوب مراجعتها وفق القواعد السارية.</p></article>
+    <article class="card service"><div class="num">الخدمة 03</div><h2>الحالات المشتركة</h2><p>تنظيم الحالات التي قد تحتاج إلى بحث مسار التسجيل ومسار التصالح معًا.</p></article>
+  </section>
+  <section class="section">
+    <h2 class="section-title">كيف تبدأ؟</h2>
+    <div class="steps">
+      <div class="step"><b>1 — حدّد نوع المعاملة</b><span class="muted">تسجيل، تصالح، أو المساران معًا.</span></div>
+      <div class="step"><b>2 — جهّز بيانات العقار</b><span class="muted">المحافظة، نوع العقار، وصف الحالة والمستندات المتاحة.</span></div>
+      <div class="step"><b>3 — راجع المتطلبات</b><span class="muted">تحقق من المتطلبات الرسمية قبل اتخاذ أي إجراء.</span></div>
+    </div>
+  </section>
+  <section class="section card">
+    <h2>مساعد عقارنا — نسخة تجريبية</h2>
+    <p class="muted">المساعد الذكي غير مفعّل حاليًا. اكتب سؤالًا تجريبيًا دون بيانات شخصية.</p>
+    <textarea id="question" maxlength="4000" placeholder="اكتب سؤالًا عامًا عن إجراءات التسجيل أو التصالح..."></textarea>
+    <button id="send" type="button">إرسال السؤال</button>
+    <p id="answer" class="muted" aria-live="polite"></p>
+  </section>
+  <section class="section notice">
+    <b>تنبيه:</b> عقارنا في هذه المرحلة نموذج أولي للتنظيم والتوعية، وليس جهة حكومية أو مكتبًا قانونيًا. المعلومات العامة لا تُعد رأيًا قانونيًا نهائيًا، ويجب مراجعة الجهات المختصة والمصادر الرسمية المحدثة. لا تكتب بيانات شخصية أو مستندات حقيقية في هذه النسخة.
+  </section>
+</main>
+<footer>© <span id="year"></span> عقارنا AQARNA — نسخة أولية</footer>
 <script>
-const cases=[
-["القاهرة","شقة سكنية","عقد بيع ابتدائي","تغيير استخدام"],
-["الإسكندرية","مبنى سكني","عقد مسجل","أدوار زائدة"],
-["البحيرة","منزل ريفي","إعلام وراثة + عقد مورث","بناء دون ترخيص"],
-["الجيزة","محل تجاري","عقد ابتدائي + مرافق","تعديل واجهة"],
-["الشرقية","أرض عليها مبنى","محضر وضع يد + مرافق","بناء على أرض زراعية"],
-["مطروح","عقار بامتداد","عقد تخصيص حكومي","امتداد غير مرخص"]];
-document.getElementById('cases').innerHTML=cases.map((c,i)=>`<div class="case"><b>ملف تجريبي ${i+1} — ${c[0]}</b><div>${c[1]} · ${c[2]}</div><div class="muted">${c[3]}</div></div>`).join('');
-async function ask(){
- const q=document.getElementById('question').value.trim(), out=document.getElementById('answer');
- if(!q){out.textContent='اكتب سؤالًا أولًا.';return}
- out.textContent='جارٍ الاتصال...';
- try{const r=await fetch('/api/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q})});
- const d=await r.json();out.textContent=d.answer||d.error||'لم يصل رد.'}
- catch(e){out.textContent='الخادم غير متصل حاليًا. هذه الواجهة وحدها لا تشغّل الذكاء الاصطناعي.'}
-}
-</script></body></html>
+document.getElementById("year").textContent = new Date().getFullYear();
+fetch("/api/status").then(r=>r.json()).then(d=>{
+  document.getElementById("connection").textContent =
+    d.status === "online" ? "الموقع متصل · المساعد غير مفعّل" : "حالة الاتصال غير معروفة";
+}).catch(()=>{document.getElementById("connection").textContent="تعذر فحص الاتصال";});
+document.getElementById("send").addEventListener("click",()=>{
+  const q=document.getElementById("question").value.trim();
+  document.getElementById("answer").textContent = q
+    ? "المساعد الذكي غير مفعّل حاليًا. لم يتم إرسال سؤالك إلى أي خدمة خارجية."
+    : "اكتب سؤالك أولًا.";
+});
+</script>
+</body>
+</html>
